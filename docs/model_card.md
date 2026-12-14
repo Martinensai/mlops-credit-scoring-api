@@ -27,10 +27,15 @@ Le modèle sélectionné est calibré par sigmoid et évalué une seule fois sur
 
 ## Résultats et limites
 
-Les métriques complètes et le rapport d'audit sont générés lors de `python -m credit_scoring.train`
-dans `artifacts/`. Les performances ne sont pas un indicateur sur des clients actuels : les données
-sont anciennes, propres à Taiwan et leur prévalence ne représente pas les portefeuilles d'un autre
-pays ou d'une autre période. Aucun seuil ne représente un seuil d'approbation bancaire.
+Run de référence CI du 14 décembre 2026 : la forêt aléatoire est sélectionnée sur la validation
+(Average Precision 0,5615). Le test stratifié non vu pendant le choix du modèle (6 000 lignes)
+atteint ROC-AUC 0,7751, Average Precision 0,5480 et Brier score 0,1361. Au seuil expérimental de
+0,25, précision = 0,5006 et rappel = 0,5976. Les métriques complètes et le rapport d'audit sont
+générés lors de `python -m credit_scoring.train` dans `artifacts/`.
+
+Ces performances ne sont pas un indicateur sur des clients actuels : les données sont anciennes,
+propres à Taiwan et leur prévalence ne représente pas les portefeuilles d'un autre pays ou d'une
+autre période. Aucun seuil ne représente un seuil d'approbation bancaire.
 
 ## Risques et suivi
 
@@ -40,3 +45,4 @@ pays ou d'une autre période. Aucun seuil ne représente un seuil d'approbation 
 - Les distributions de probabilité, requêtes et latences sont suivies avec Prometheus, sans journaliser
   les données de demande ou l'identifiant de l'échantillon.
 - Le script de monitoring PSI est une alerte de dérive de distribution, pas une validation métier.
+
