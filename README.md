@@ -59,11 +59,12 @@ python -m credit_scoring.train
 ```
 
 Le classeur source est téléchargé dans `data/raw/` et exclu de Git. Le pipeline écrit le modèle,
-`model_metadata.json` et `fairness_report.csv` dans `artifacts/`, et suit les runs dans `mlruns/`.
-Ces sorties locales sont ignorées par Git. Pour consulter MLflow :
+`model_metadata.json` et `fairness_report.csv` dans `artifacts/`, et suit les runs dans `mlflow.db`
+avec les fichiers d'artifact sous `mlartifacts/`. Ces sorties locales sont ignorées par Git. Pour
+consulter MLflow :
 
 ```powershell
-mlflow ui --backend-store-uri .\mlruns --host 127.0.0.1 --port 5000
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 ```
 
 ## Démarrer l'API et Prometheus
@@ -126,3 +127,4 @@ I-Cheng Yeh (2009), *Default of Credit Card Clients*, UCI Machine Learning Repos
 Le jeu décrit 30 000 clients taïwanais observés d'avril à septembre 2005 et leur défaut le mois
 suivant. Voir [la fiche dataset UCI](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)
 et la [model card](docs/model_card.md).
+
